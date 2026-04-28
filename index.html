@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Acquisition Process</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple-50: #EEEDFE;
+      --purple-100: #CECBF6;
+      --purple-200: #AFA9EC;
+      --purple-400: #7F77DD;
+      --purple-600: #534AB7;
+      --purple-800: #3C3489;
+      --purple-900: #26215C;
+      --mint-50: #E1F5EE;
+      --mint-100: #9FE1CB;
+      --mint-200: #5DCAA5;
+      --mint-400: #1D9E75;
+      --mint-600: #0F6E56;
+      --mint-800: #085041;
+      --text-primary: #1a1a2e;
+      --text-secondary: #6b6b80;
+      --bg: #f8f8fc;
+      --card-bg: #ffffff;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mint-400);
+      margin-bottom: 12px;
+    }
+
+    .title {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--purple-800);
+      line-height: 1.3;
+    }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: 240px;
+      margin: 1.75rem auto 2.5rem;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--purple-200));
+    }
+
+    .divider-line.right {
+      background: linear-gradient(to left, transparent, var(--purple-200));
+    }
+
+    .divider-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--mint-400);
+    }
+
+    /* Stage cards */
+    .stages {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .connector {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 30px;
+      position: relative;
+    }
+
+    .connector-line {
+      width: 2px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--purple-200), var(--mint-100));
+    }
+
+    .connector-arrow {
+      position: absolute;
+      bottom: 0;
+      width: 0;
+      height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 7px solid var(--mint-200);
+    }
+
+    .stage-card {
+      background: var(--card-bg);
+      border: 1px solid var(--purple-100);
+      border-radius: 14px;
+      padding: 1.25rem 1.5rem;
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 1rem;
+      align-items: start;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stage-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      border-radius: 14px 0 0 14px;
+    }
+
+    .stage-card.pa::before { background: var(--purple-400); }
+    .stage-card.ma::before { background: var(--mint-400); }
+    .stage-card.p2::before { background: var(--purple-200); }
+    .stage-card.m2::before { background: var(--mint-200); }
+
+    .badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    .badge.p  { background: var(--purple-50); }
+    .badge.m  { background: var(--mint-50); }
+    .badge.pm { background: var(--purple-100); }
+    .badge.mm { background: var(--mint-100); }
+
+    .badge-num {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .badge.p  .badge-num { color: var(--purple-600); }
+    .badge.m  .badge-num { color: var(--mint-600); }
+    .badge.pm .badge-num { color: var(--purple-800); }
+    .badge.mm .badge-num { color: var(--mint-800); }
+
+    .badge-label {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .badge.p  .badge-label { color: var(--purple-400); }
+    .badge.m  .badge-label { color: var(--mint-400); }
+    .badge.pm .badge-label { color: var(--purple-600); }
+    .badge.mm .badge-label { color: var(--mint-600); }
+
+    .stage-name {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--purple-800);
+      margin-bottom: 5px;
+    }
+
+    .stage-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .tag.p {
+      background: var(--purple-50);
+      color: var(--purple-600);
+      border: 1px solid var(--purple-100);
+    }
+
+    .tag.m {
+      background: var(--mint-50);
+      color: var(--mint-600);
+      border: 1px solid var(--mint-100);
+    }
+
+    /* Footer stats */
+    .footer {
+      margin-top: 2.5rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: var(--purple-50);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      border: 1px solid var(--purple-100);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--purple-400);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--purple-800);
+      line-height: 1.4;
+    }
+
+    .stat-sub {
+      font-size: 12px;
+      color: var(--purple-400);
+      margin-top: 3px;
+    }
+
+    /* CTA */
+    .cta {
+      margin-top: 2rem;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--purple-600) 0%, var(--mint-400) 100%);
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .cta-heading {
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .cta-sub {
+      font-size: 12px;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .cta-btn {
+      background: #fff;
+      color: var(--purple-600);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .cta-btn:hover { opacity: 0.9; }
+
+    @media (max-width: 520px) {
+      .footer { grid-template-columns: 1fr; }
+      .cta { flex-direction: column; align-items: flex-start; }
+      .title { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <div class="header">
+      <div class="eyebrow">Go-to-Market Strategy</div>
+      <div class="title">Customer Acquisition Process</div>
+    </div>
+
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-dot"></div>
+      <div class="divider-line right"></div>
+    </div>
+
+    <div class="stages">
+
+      <div class="stage-card pa">
+        <div class="badge p">
+          <span class="badge-num">01</span>
+          <span class="badge-label">Stage</span>
+        </div>
+        <div>
+          <div class="stage-name">Awareness</div>
+          <p class="stage-desc">Potential clients discover execution expertise through targeted content, community contributions, and warm referrals.</p>
+          <div class="tags">
+            <span class="tag p">Content</span>
+            <span class="tag p">Community</span>
+            <span class="tag m">Referrals</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="connector"><div class="connector-line"></div><div class="connector-arrow"></div></div>
+
+      <div class="stage-card ma">
+        <div class="badge m">
+          <span class="badge-num">02</span>
+          <span class="badge-label">Stage</span>
+        </div>
+        <div>
+          <div class="stage-name">Interest</div>
+          <p class="stage-desc">Prospects recognise execution pain points and initiate contact via DMs, inquiries, or responses to outreach.</p>
+          <div class="tags">
+            <span class="tag m">Direct messages</span>
+            <span class="tag m">Inbound inquiries</span>
+            <span class="tag p">Outreach</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="connector"><div class="connector-line"></div><div class="connector-arrow"></div></div>
+
+      <div class="stage-card p2">
+        <div class="badge pm">
+          <span class="badge-num">03</span>
+          <span class="badge-label">Stage</span>
+        </div>
+        <div>
+          <div class="stage-name">Diagnosis</div>
+          <p class="stage-desc">A focused workflow diagnosis session uncovers root causes of delivery friction and operational gaps.</p>
+          <div class="tags">
+            <span class="tag p">Delivery bottlenecks</span>
+            <span class="tag p">Ownership gaps</span>
+            <span class="tag m">Dependency issues</span>
+            <span class="tag m">Workflow inefficiencies</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="connector"><div class="connector-line"></div><div class="connector-arrow"></div></div>
+
+      <div class="stage-card m2">
+        <div class="badge mm">
+          <span class="badge-num">04</span>
+          <span class="badge-label">Stage</span>
+        </div>
+        <div>
+          <div class="stage-name">Offer presentation</div>
+          <p class="stage-desc">A tailored service package is proposed based on the specific issues surfaced during diagnosis.</p>
+          <div class="tags">
+            <span class="tag m">Execution acceleration sprint</span>
+            <span class="tag p">Workflow bottleneck resolution</span>
+            <span class="tag m">Product clarity documentation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="connector"><div class="connector-line"></div><div class="connector-arrow"></div></div>
+
+      <div class="stage-card pa">
+        <div class="badge p">
+          <span class="badge-num">05</span>
+          <span class="badge-label">Stage</span>
+        </div>
+        <div>
+          <div class="stage-name">Conversion</div>
+          <p class="stage-desc">The prospect enters a paid short-term engagement focused on delivering visible workflow improvements.</p>
+          <div class="tags">
+            <span class="tag p">Paid engagement</span>
+            <span class="tag m">Visible results</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="connector"><div class="connector-line"></div><div class="connector-arrow"></div></div>
+
+      <div class="stage-card ma">
+        <div class="badge m">
+          <span class="badge-num">06</span>
+          <span class="badge-label">Stage</span>
+        </div>
+        <div>
+          <div class="stage-name">Expansion</div>
+          <p class="stage-desc">Successful engagements compound into repeat work, warm referrals, and case studies that reinforce authority.</p>
+          <div class="tags">
+            <span class="tag m">Repeat work</span>
+            <span class="tag p">Referrals</span>
+            <span class="tag m">Case studies</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer">
+      <div class="stat-card">
+        <div class="stat-label">Entry point</div>
+        <div class="stat-value">Awareness → Diagnosis</div>
+        <div class="stat-sub">3-stage pre-conversion path</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Growth flywheel</div>
+        <div class="stat-value">Conversion → Expansion</div>
+        <div class="stat-sub">Referrals + case studies compound</div>
+      </div>
+    </div>
+
+
+
+  </div>
+</body>
+</html>
